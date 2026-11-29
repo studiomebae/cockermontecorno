@@ -1,0 +1,33 @@
+# Le foto caricate dal CMS (anche nelle bozze) vengono ridimensionate e compresse
+# subito dopo il caricamento, prima che il sito venga pubblicato.
+name: Ottimizza foto caricate
+on:
+  push:
+    paths:
+      - 'public/images/uploads/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: optimize-images-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pillow
+      - run: python3 scripts/optimize-images.py public/images/uploads
+      - name: Salva le foto ottimizzate
+        run: |
+          if [ -n "$(git status --porcelain public/images/uploads)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/images/uploads
+            git commit -m "Ottimizza foto caricate"
+            git pull --rebase
+            git push
+          fi
