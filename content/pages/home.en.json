@@ -1,31 +1,60 @@
 {
   "seo": {
     "title": "English Cocker Spaniel Breeder in Tuscany, Italy | Allevamento Cocker Montecorno",
-    "description": "Meet Allevamento Cocker Montecorno in Grosseto, Tuscany. Natascia has raised English Cocker Spaniels since 2005. Recognised by ENCI and FCI since 2010.",
+    "description": "English Cocker Spaniel breeding home in Grosseto, Tuscany, since 2005. ENCI and FCI recognised. Pedigree puppies for families across Italy and Europe.",
     "socialImage": ""
   },
   "heroLabel": "ENGLISH COCKER SPANIEL · GROSSETO, TUSCANY",
   "heroTitle": {
-    "line1": "A life together.",
-    "line2": "It starts here."
+    "line1": "English Cocker Spaniels,",
+    "line2": "bred with care."
   },
-  "heroCta": "Meet your next great love",
-  "heroFoot": "A family passion, since 2005.",
-  "heroScroll": "Scroll to meet us",
-  "homeIntroLabel": "LITTLE THINGS. LIFELONG BONDS.",
-  "homeIntroTitle": "First, we meet.\nThen, we find each other.",
-  "homeIntro": "We’re Natascia and our English Cocker Spaniels. Here in Grosseto, Tuscany, we’ve shared our lives since 2005. A few litters, plenty of time together. The rest is a love story.",
+  "heroCta": "See the puppies",
+  "heroContactCta": "Message Natascia",
+  "heroAvailableLabel": "Puppies available",
+  "heroFoot": "A family breeding home since 2005.",
+  "heroScroll": "About the breeding home",
+  "homeIntroLabel": "THE BREEDING HOME",
+  "homeIntroTitle": "A family breeding home,\nrecognised by ENCI and FCI.",
+  "homeIntro": "We have bred English Cocker Spaniels in Grosseto, Tuscany, since 2005. We plan only a few litters a year, so each dog and each family receives the time they need. Natascia runs the breeding home personally, with the help of her family.",
   "homeStoryLink": "Our story",
-  "worldTitle": "Our little world.",
-  "worldNote": "Come in. Make yourself at home.",
+  "worldTitle": "About the breeding home.",
+  "worldNote": "Our dogs, puppies, story and photographs.",
   "tileCaptions": {
-    "dogs": "Different souls, the same sweetness.",
-    "puppies": "The best is yet to begin.",
-    "story": "A passion that becomes a way of life.",
-    "gallery": "Lovely things. Fewer words."
+    "dogs": "The English Cocker Spaniels of our breeding home.",
+    "puppies": "Current and planned litters.",
+    "story": "In Grosseto, since 2005.",
+    "gallery": "The English Cocker Spaniel in pictures."
   },
-  "homePuppyLabel": "YOUR NEXT HELLO",
-  "homePuppyTitle": "Perhaps your\nforever starts here.",
-  "homePuppyText": "Puppies growing with us, new families to meet. Discover our latest litter and the next planned beginning.",
-  "homePuppyCta": "Meet the puppies"
+  "homePuppyLabel": "PUPPIES",
+  "homePuppyTitle": "Current and\nplanned litters.",
+  "homePuppyText": "Puppies grow up with us until they join their new families, whom we always meet before a placement. Here you will find dates and colours of our litters.",
+  "homePuppyCta": "Meet the puppies",
+  "homeFaqTitle": "Frequently asked questions.",
+  "homeFaqs": [
+    {
+      "question": "Where is Allevamento Cocker di Podere Montecorno?",
+      "answer": "In Grosseto, Tuscany, Italy. We welcome families from all over Italy and, where possible, from abroad. Every placement begins with a conversation and a visit to the breeding home."
+    },
+    {
+      "question": "Is the breeding home recognised by ENCI?",
+      "answer": "Yes. We have bred English Cocker Spaniels since 2005, and the breeding home has been recognised by ENCI and FCI since 2010. All puppies come with an ENCI/FCI pedigree."
+    },
+    {
+      "question": "What comes with an English Cocker Spaniel puppy?",
+      "answer": "An ENCI/FCI pedigree, vaccinations, microchip, deworming and parasite treatment. Natascia explains the documents and care to each family."
+    },
+    {
+      "question": "At what age can a puppy join its new family?",
+      "answer": "After 60 days of age, and only after an introductory meeting at the breeding home. For international travel, puppies may need to be older."
+    },
+    {
+      "question": "What colours are the English Cocker Spaniels at the breeding home?",
+      "answer": "Mostly orange and white. Litters also include white roan, golden, and black and white. The colours of each litter are listed on the Puppies page."
+    },
+    {
+      "question": "How do I contact the breeding home?",
+      "answer": "Message Natascia on WhatsApp at +39 347 335 1061. We reply to messages only, not calls."
+    }
+  ]
 }
