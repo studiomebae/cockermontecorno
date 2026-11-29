@@ -44,7 +44,7 @@
   },
   "privacyNotice": {
     "privacyTitle": "Privacy and cookies.",
-    "privacyText": "Information on the processing of personal data under Articles 13 and 14 of Regulation (EU) 2016/679 (GDPR). Last updated: 28 November 2026.",
+    "privacyText": "Information on the processing of personal data under Articles 13 and 14 of Regulation (EU) 2016/679 (GDPR). Last updated: 29 November 2026.",
     "privacySections": [
       {
         "heading": "Data controller",
@@ -52,7 +52,7 @@
       },
       {
         "heading": "What data we process",
-        "text": "The site requires no registration and does not store what you type in the contact form: the form prepares a message on your device, which reaches Natascia only if you choose to send it on WhatsApp. If you contact us on WhatsApp or by email, we process the information you choose to share, together with your phone number or email address. While you browse, our hosting provider records technical data, such as IP address, browser and requested pages, needed to run and protect the site."
+        "text": "The site requires no registration and does not store what you type in the contact form: the form prepares a message on your device, which reaches Natascia only if you choose to send it on WhatsApp. If you contact us on WhatsApp or by email, we process the information you choose to share, together with your phone number or email address. While you browse, our hosting provider records technical data, such as IP address, browser and requested pages, needed to run and protect the site. To measure visits we use Cloudflare Web Analytics, which collects only aggregated statistics (pages viewed, referrer, country, device type), without cookies and without identifying individual visitors."
       },
       {
         "heading": "Purposes and legal basis",
@@ -68,7 +68,7 @@
       },
       {
         "heading": "Cookies",
-        "text": "The site does not use analytics, profiling or advertising cookies, or any other tracking tools, so no consent banner is required. Fonts are hosted on the site itself. The private /admin area, used only by the people who manage the site, stores the technical data needed to sign in in the browser."
+        "text": "The site does not use analytics, profiling or advertising cookies, or any other tools that track individual visitors. Visit statistics are anonymous and aggregated and do not use cookies, so no consent banner is required. Fonts are hosted on the site itself. The private /admin area, used only by the people who manage the site, stores the technical data needed to sign in in the browser."
       },
       {
         "heading": "Your rights",

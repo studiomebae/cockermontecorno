@@ -44,7 +44,7 @@
   },
   "privacyNotice": {
     "privacyTitle": "Privacy e cookie.",
-    "privacyText": "Informativa sul trattamento dei dati personali ai sensi degli artt. 13 e 14 del Regolamento UE 2016/679 (GDPR). Ultimo aggiornamento: 28 novembre 2026.",
+    "privacyText": "Informativa sul trattamento dei dati personali ai sensi degli artt. 13 e 14 del Regolamento UE 2016/679 (GDPR). Ultimo aggiornamento: 29 novembre 2026.",
     "privacySections": [
       {
         "heading": "Titolare del trattamento",
@@ -52,7 +52,7 @@
       },
       {
         "heading": "Quali dati trattiamo",
-        "text": "Il sito non richiede registrazione e non salva i dati inseriti nel modulo di contatto: il modulo prepara un messaggio sul tuo dispositivo, che arriva a Natascia solo se decidi di inviarlo su WhatsApp. Se ci scrivi su WhatsApp o via email, trattiamo i dati che scegli di condividere, insieme al tuo numero di telefono o indirizzo email. Durante la navigazione il fornitore di hosting registra dati tecnici, come indirizzo IP, browser e pagine richieste, necessari al funzionamento e alla sicurezza del sito."
+        "text": "Il sito non richiede registrazione e non salva i dati inseriti nel modulo di contatto: il modulo prepara un messaggio sul tuo dispositivo, che arriva a Natascia solo se decidi di inviarlo su WhatsApp. Se ci scrivi su WhatsApp o via email, trattiamo i dati che scegli di condividere, insieme al tuo numero di telefono o indirizzo email. Durante la navigazione il fornitore di hosting registra dati tecnici, come indirizzo IP, browser e pagine richieste, necessari al funzionamento e alla sicurezza del sito. Per misurare le visite usiamo Cloudflare Web Analytics, che raccoglie solo dati statistici aggregati (pagine viste, provenienza, paese, tipo di dispositivo), senza cookie e senza identificare i singoli visitatori."
       },
       {
         "heading": "Finalità e base giuridica",
@@ -68,7 +68,7 @@
       },
       {
         "heading": "Cookie",
-        "text": "Il sito non usa cookie di analisi, di profilazione o pubblicitari, né altri strumenti di tracciamento. Per questo non è necessario un banner per il consenso. I caratteri tipografici sono ospitati sul sito stesso. L’area riservata /admin, usata solo da chi gestisce il sito, memorizza nel browser i dati tecnici necessari all’accesso."
+        "text": "Il sito non usa cookie di analisi, di profilazione o pubblicitari, né altri strumenti di tracciamento dei singoli visitatori. Le statistiche delle visite sono anonime e aggregate e non usano cookie. Per questo non è necessario un banner per il consenso. I caratteri tipografici sono ospitati sul sito stesso. L’area riservata /admin, usata solo da chi gestisce il sito, memorizza nel browser i dati tecnici necessari all’accesso."
       },
       {
         "heading": "I tuoi diritti",
