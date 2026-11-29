@@ -130,12 +130,16 @@
                   {
                     "name": "altIt",
                     "label": "Descrizione della fotografia — Italiano",
-                    "widget": "string"
+                    "widget": "string",
+                    "required": false,
+                    "hint": "Facoltativo: se lo lasci vuoto, il sito scrive una descrizione in automatico. Una descrizione scritta da te è sempre migliore."
                   },
                   {
                     "name": "altEn",
                     "label": "Descrizione della fotografia — English",
-                    "widget": "string"
+                    "widget": "string",
+                    "required": false,
+                    "hint": "Facoltativo: se lo lasci vuoto, il sito scrive una descrizione in automatico. Una descrizione scritta da te è sempre migliore."
                   },
                   {
                     "name": "illustrative",
@@ -159,12 +163,16 @@
                   {
                     "name": "altIt",
                     "label": "Descrizione della fotografia — Italiano",
-                    "widget": "string"
+                    "widget": "string",
+                    "required": false,
+                    "hint": "Facoltativo: se lo lasci vuoto, il sito scrive una descrizione in automatico. Una descrizione scritta da te è sempre migliore."
                   },
                   {
                     "name": "altEn",
                     "label": "Descrizione della fotografia — English",
-                    "widget": "string"
+                    "widget": "string",
+                    "required": false,
+                    "hint": "Facoltativo: se lo lasci vuoto, il sito scrive una descrizione in automatico. Una descrizione scritta da te è sempre migliore."
                   },
                   {
                     "name": "illustrative",
@@ -188,12 +196,16 @@
                   {
                     "name": "altIt",
                     "label": "Descrizione della fotografia — Italiano",
-                    "widget": "string"
+                    "widget": "string",
+                    "required": false,
+                    "hint": "Facoltativo: se lo lasci vuoto, il sito scrive una descrizione in automatico. Una descrizione scritta da te è sempre migliore."
                   },
                   {
                     "name": "altEn",
                     "label": "Descrizione della fotografia — English",
-                    "widget": "string"
+                    "widget": "string",
+                    "required": false,
+                    "hint": "Facoltativo: se lo lasci vuoto, il sito scrive una descrizione in automatico. Una descrizione scritta da te è sempre migliore."
                   },
                   {
                     "name": "illustrative",
@@ -476,12 +488,16 @@
       {
         "name": "altIt",
         "label": "Descrizione della fotografia — Italiano",
-        "widget": "string"
+        "widget": "string",
+        "required": false,
+        "hint": "Facoltativo: se lo lasci vuoto, il sito scrive una descrizione in automatico. Una descrizione scritta da te è sempre migliore."
       },
       {
         "name": "altEn",
         "label": "Descrizione della fotografia — English",
-        "widget": "string"
+        "widget": "string",
+        "required": false,
+        "hint": "Facoltativo: se lo lasci vuoto, il sito scrive una descrizione in automatico. Una descrizione scritta da te è sempre migliore."
       },
       {
         "name": "illustrative",
