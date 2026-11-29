@@ -163,3 +163,11 @@ h1 em,h2 em,blockquote em,.brand>strong{font-style:normal}
 .privacy-dialog h3{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--brown);margin:24px 0 6px}
 .privacy-dialog>p{font-size:15px;line-height:1.65}
 .privacy-dialog>.privacy-intro{font-size:13px}
+/* Sezione social */
+.follow{text-align:center;padding-block:20px}
+.follow .eyebrow{color:var(--muted);text-shadow:none;margin-bottom:14px}
+.follow h2{font-size:clamp(44px,6vw,90px);line-height:1.1}
+.follow-text{max-width:560px;margin:22px auto 0;font-size:18px;line-height:1.6;color:var(--brown)}
+.follow-links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:34px}
+.follow-links>.button{display:inline-flex;align-items:center;gap:12px}
+.footer-bottom>a[target]{text-decoration:underline;text-underline-offset:4px}
