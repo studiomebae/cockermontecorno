@@ -95,6 +95,20 @@
                 "widget": "string",
                 "required": false,
                 "hint": "Se l’allevamento ha una partita IVA, va indicata nel footer. Lascia vuoto se non c’è."
+              },
+              {
+                "name": "instagram",
+                "label": "Link Instagram",
+                "widget": "string",
+                "required": false,
+                "hint": "Es. https://www.instagram.com/nomeprofilo/"
+              },
+              {
+                "name": "facebook",
+                "label": "Link Facebook",
+                "widget": "string",
+                "required": false,
+                "hint": "Es. https://www.facebook.com/nomepagina"
               }
             ]
           },
@@ -657,6 +671,17 @@
             "widget": "string"
           },
           {
+            "name": "followLabel",
+            "label": "Sezione social: etichetta",
+            "widget": "string"
+          },
+          {
+            "name": "followText",
+            "label": "Sezione social: testo",
+            "widget": "text",
+            "hint": "La sezione compare solo se nelle Impostazioni c’è almeno un link a Instagram o Facebook."
+          },
+          {
             "name": "homeFaqTitle",
             "label": "Titolo delle domande frequenti",
             "widget": "string"
@@ -840,6 +865,17 @@
             "name": "homePuppyCta",
             "label": "Collegamento ai cuccioli",
             "widget": "string"
+          },
+          {
+            "name": "followLabel",
+            "label": "Sezione social: etichetta",
+            "widget": "string"
+          },
+          {
+            "name": "followText",
+            "label": "Sezione social: testo",
+            "widget": "text",
+            "hint": "La sezione compare solo se nelle Impostazioni c’è almeno un link a Instagram o Facebook."
           },
           {
             "name": "homeFaqTitle",
