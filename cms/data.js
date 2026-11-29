@@ -55,9 +55,15 @@ for(const lang of ['it','en']){
    else c[key]=value;
   }
  }
- c.heroAlt=settings.photos.hero[lang==='it'?'altIt':'altEn'];
- c.puppyAlt=settings.photos.puppies[lang==='it'?'altIt':'altEn'];
- c.portraitAlt=settings.photos.portrait[lang==='it'?'altIt':'altEn'];
+ // Testo alternativo: quello scritto nel CMS, altrimenti uno automatico dai dati del sito.
+ const altOf=(photo,fallback)=>String(photo[lang==='it'?'altIt':'altEn']||'').trim()||fallback;
+ const breed=lang==='it'?'Cocker Spaniel Inglese':'English Cocker Spaniel';
+ const where=lang==='it'?`dell’${settings.business.name}, ${settings.business.town}`:`at ${settings.business.name}, ${settings.business.town}, Italy`;
+ const period=c.currentLitter&&c.currentLitter.bornPeriod?String(c.currentLitter.bornPeriod).trim().replace(/\.$/,''):'';const born=period?(lang==='it'?`, cucciolata nata a ${period.charAt(0).toLowerCase()+period.slice(1)}`:`, litter born in ${period}`):'';
+ c.breedPlace=`${breed} ${where}`;
+ c.heroAlt=altOf(settings.photos.hero,`${breed} ${where}`);
+ c.puppyAlt=altOf(settings.photos.puppies,`${lang==='it'?'Cucciolo di Cocker Spaniel Inglese':'English Cocker Spaniel puppy'} ${where}${born}`);
+ c.portraitAlt=altOf(settings.photos.portrait,`${lang==='it'?'Ritratto di un Cocker Spaniel Inglese':'Portrait of an English Cocker Spaniel'} ${where}`);
  content[lang]=c;
 }
 export const business={...settings.business,phoneLink:'+'+settings.business.phone.replace(/\D/g,'')};
