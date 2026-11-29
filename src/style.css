@@ -171,3 +171,4 @@ h1 em,h2 em,blockquote em,.brand>strong{font-style:normal}
 .follow-links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:34px}
 .follow-links>.button{display:inline-flex;align-items:center;gap:12px}
 .footer-bottom>a[target]{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:701px){.hero-litter{max-width:640px}}
