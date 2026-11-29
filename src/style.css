@@ -172,3 +172,10 @@ h1 em,h2 em,blockquote em,.brand>strong{font-style:normal}
 .follow-links>.button{display:inline-flex;align-items:center;gap:12px}
 .footer-bottom>a[target]{text-decoration:underline;text-underline-offset:4px}
 @media(min-width:701px){.hero-litter{max-width:640px}}
+/* Telefono: blocco cucciolate in fondo alla foto, stessa distanza ai lati e sotto */
+@media(max-width:700px){
+ .hero-center{padding-bottom:180px}
+ .hero-litter{position:absolute;left:15px;right:15px;bottom:15px;margin:0;max-width:none;width:auto}
+ .follow h2{font-size:clamp(26px,8.6vw,41px);overflow-wrap:anywhere}
+ .follow-text{font-size:15px}
+}
