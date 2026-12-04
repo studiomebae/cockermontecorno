@@ -1,20 +1,13 @@
 {
-  "seo": {
-    "title": "Natascia e la nostra storia dal 2005 | Allevamento Cocker Montecorno",
-    "description": "Conosci Natascia e la storia di Allevamento Cocker Montecorno a Grosseto. Una passione per i Cocker Spaniel Inglesi dal 2005, riconosciuta ENCI e FCI dal 2010.",
-    "socialImage": ""
-  },
-  "storyLabel": "LA NOSTRA STORIA",
+  "storyImageCaption": "Grosseto, Toscana · Dal 2005.",
   "storyTitle": {
     "line1": "La nostra storia.",
     "line2": "Dal 2005."
   },
-  "storyIntro": "Sono Natascia. Allevo Cocker Spaniel Inglesi a Grosseto dal 2005, con l’aiuto della mia famiglia.",
-  "storyFirstTitle": "Un allevamento\namatoriale e familiare.",
-  "storyFirst": "Il nostro allevamento amatoriale è nato a Grosseto, in Toscana. Me ne occupo personalmente, con il prezioso aiuto della mia famiglia. Nel 2010 è arrivato il riconoscimento ENCI e FCI.",
-  "storySecond": "Oggi condividiamo le giornate con una famiglia di circa quindici cocker, soprattutto bianchi e arancio. Poche cucciolate all’anno ci permettono di dedicare tempo a ogni mamma e a ogni cucciolo.",
-  "storyQuote": "Ogni cucciolo merita\nla famiglia giusta.",
   "storyEnd": "Con molte famiglie che hanno accolto i nostri cani restiamo in contatto anche negli anni. Per questo valutiamo ogni affido con attenzione.",
+  "storyQuote": "Ogni cucciolo merita\nla famiglia giusta.",
+  "storySecond": "Oggi condividiamo le giornate con una famiglia di circa difuvi cocker, soprattutto bianco arancio. Poche cucciolate all’anno ci permettono di dedicare tempo a ogni mamma e a ogni cucciolo.",
+  "storyIntro": "Sono Natascia. Allevo Cocker Spaniel Inglesi a Grosseto dal 2005, con l’aiuto della mia famiglia.",
   "storyMilestones": [
     {
       "year": "2005",
@@ -26,9 +19,16 @@
     },
     {
       "year": "Oggi",
-      "text": "Circa quindici cocker in allevamento."
+      "text": "Circa dodici cocker in allevamento."
     }
   ],
   "storyCta": "Conosci i nostri cani",
-  "storyImageCaption": "Grosseto, Toscana · Dal 2005."
+  "storyFirst": "Il nostro allevamento amatoriale è nato a Grosseto, in Toscana. Me ne occupo personalmente, con il prezioso aiuto della mia famiglia. Nel 2010 è arrivato il riconoscimento ENCI e FCI.",
+  "seo": {
+    "title": "Natascia e la nostra storia dal 2005 | Allevamento Cocker Montecorno",
+    "description": "Conosci Natascia e la storia di Allevamento Cocker Montecorno a Grosseto. Una passione per i Cocker Spaniel Inglesi dal 2005, riconosciuta ENCI e FCI dal 2010.",
+    "socialImage": ""
+  },
+  "storyFirstTitle": "Un allevamento\namatoriale e familiare.",
+  "storyLabel": "LA NOSTRA STORIA"
 }
