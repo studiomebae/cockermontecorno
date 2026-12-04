@@ -4,13 +4,13 @@
     "description": "Scopri i campioni di Allevamento Cocker Montecorno a Grosseto: schede dei Cocker Spaniel Inglesi, descrizioni e palmarès delle esposizioni.",
     "socialImage": ""
   },
-  "championsLabel": "I NOSTRI CAMPIONI",
+  "championsLabel": "I NOSTRI FONDATORI ",
   "championsTitle": {
-    "line1": "Campioni.",
-    "line2": "Risultati in esposizione."
+    "line1": "I cani che hanno fatto la nostra storia ",
+    "line2": "Uno per uno"
   },
-  "championsIntro": "I Cocker Spaniel Inglesi dell’allevamento che si sono distinti in esposizione. Per ogni cane, la scheda e i risultati ottenuti.",
-  "championsEmpty": "I profili dei campioni saranno pubblicati qui, con i risultati verificati.",
-  "championsResultsLabel": "Gare e riconoscimenti",
-  "championsResultsPending": "Il palmarès sarà aggiornato con i risultati verificati."
+  "championsIntro": "I Cocker Spaniel inglese che hanno fatto la storia del nostro allevamento ",
+  "championsEmpty": "Northworth Higgledy Piggledy aka Eevi ( il primo amore)\nNorthworth Born By Bear  aka Sósó (il grande amore)\nEarly bird vom schloss hellenstein \nPuri ch.Northworth Element of iron\nDance tonight baby vom schloss hellenstein \nE poi \nIris di Montecorno (la nonna)\nNakano di Podere Montecorno (un angelo)\nPolvere di Podere Montecorno (unica)\nBaguette di Podere Montecorno \nMayonnaise di Podere Montecorno (anima mia)",
+  "championsResultsLabel": ".",
+  "championsResultsPending": "."
 }
