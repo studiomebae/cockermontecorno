@@ -1,26 +1,25 @@
 {
-  "seo": {
-    "title": "Cuccioli Cocker Spaniel Inglese con pedigree ENCI | Grosseto, Toscana",
-    "description": "Cuccioli Cocker Spaniel Inglese nati a inizio ottobre 2026, pronti da metà dicembre. Prossima cucciolata prevista a gennaio 2027 a Grosseto, Toscana.",
-    "socialImage": ""
-  },
   "puppiesLabel": "CUCCIOLI DI COCKER SPANIEL INGLESE",
+  "faqTitle": "Domande frequenti.",
+  "currentLitter": {
+    "readyPeriod": "Metà marzo  2027",
+    "males": "Bianco arancio e bianco roano blu riano",
+    "females": "Bianco arancio bianco arancio roano blu roano ",
+    "bornPeriod": "Gennaio ",
+    "bornLabel": "2027",
+    "intro": "La prossima cucciolata nascerà a gennaio,contattateci se siete interessati a riservare un cucciolo",
+    "femalesLabel": "Femmine",
+    "malesLabel": "Maschi",
+    "readyLabel": "Pronti da",
+    "label": "Aspettiamo cuccioli a inizio anno",
+    "availability": "Scrivi a Natascia su WhatsApp per conoscere la disponibilità aggiornata.",
+    "image": ""
+  },
   "puppiesTitle": {
     "line1": "Cuccioli.",
     "line2": "Cucciolate e disponibilità."
   },
-  "puppiesIntro": "Ogni affido inizia con un colloquio e una visita in allevamento, per conoscere la famiglia e presentarle il cucciolo.",
-  "puppyCta": "Chiedi informazioni sui cuccioli",
   "careTitle": "Cosa accompagna\nil cucciolo.",
-  "careText": "Dopo i 60 giorni di età, con le giuste attenzioni e solo dopo un colloquio conoscitivo in allevamento.",
-  "checks": [
-    "Pedigree ENCI / FCI",
-    "Vaccinazioni",
-    "Microchip",
-    "Sverminazione",
-    "Trattamento antiparassitario"
-  ],
-  "journeyTitle": "Come funziona.",
   "steps": [
     {
       "heading": "Il primo contatto",
@@ -35,8 +34,18 @@
       "text": "Ti seguiamo nella preparazione all’arrivo del cucciolo e nelle prime settimane."
     }
   ],
-  "europeTitle": "Famiglie dall’estero.",
+  "checks": [
+    "Pedigree ENCI / FCI",
+    "Vaccinazioni",
+    "Microchip",
+    "Sverminazione",
+    "Trattamento antiparassitario"
+  ],
   "europeText": "Scrivici anche in inglese. Organizzeremo una visita in Toscana e parleremo dei requisiti per il tuo Paese. Per i viaggi all’estero, l’età di partenza può essere successiva ai 60 giorni.",
+  "europeTitle": "Famiglie dall’estero.",
+  "journeyTitle": "Come funziona.",
+  "puppiesIntro": "Ogni affido inizia con un colloquio e una visita in allevamento, per conoscere la famiglia e presentarle il cucciolo.",
+  "puppyCta": "Chiedi informazioni sui cuccioli",
   "faqs": [
     {
       "question": "Quando posso accogliere un cucciolo?",
@@ -51,32 +60,23 @@
       "answer": "Pedigree ENCI/FCI, vaccinazioni, microchip, sverminazione e trattamento antiparassitario. Natascia ti illustrerà la documentazione e le cure del tuo cucciolo."
     }
   ],
-  "faqTitle": "Domande frequenti.",
-  "currentLitter": {
-    "label": "L’ULTIMA CUCCIOLATA",
-    "bornLabel": "Nati a inizio",
-    "bornPeriod": "Ottobre 2026",
-    "readyLabel": "Pronti da",
-    "readyPeriod": "Metà dicembre 2026",
-    "intro": "Cocker Spaniel Inglesi nati a inizio ottobre 2026, che crescono in allevamento. Potranno raggiungere le nuove famiglie da metà dicembre 2026.",
-    "malesLabel": "Maschi",
-    "males": "Bianco arancio e bianco roano.",
-    "femalesLabel": "Femmine",
-    "females": "Fulve.",
-    "availability": "Scrivi a Natascia su WhatsApp per conoscere la disponibilità aggiornata.",
-    "image": ""
+  "seo": {
+    "title": "Cuccioli Cocker Spaniel Inglese con pedigree ENCI | Grosseto, Toscana",
+    "description": "Cuccioli Cocker Spaniel Inglese nati a inizio ottobre 2026, pronti da metà dicembre. Prossima cucciolata prevista a gennaio 2027 a Grosseto, Toscana.",
+    "socialImage": ""
   },
   "nextLitter": {
-    "label": "LA PROSSIMA CUCCIOLATA",
     "period": "Gennaio 2027",
-    "intro": "La prossima cucciolata è prevista per gennaio 2027.",
-    "coloursLabel": "Colori previsti",
+    "mother": "Henora di Podere Montecorno",
     "colours": "Bianco nero e bianco arancio.",
     "parentsLabel": "I genitori della prossima cucciolata",
+    "intro": "La prossima cucciolata è prevista per gennaio 2027.",
+    "coloursLabel": "Colori previsti",
     "motherLabel": "Mamma",
-    "mother": "Henora di Podere Montecorno",
+    "note": "Periodo e colori sono indicazioni previste. Scrivici su WhatsApp per aggiornamenti.",
+    "label": "LA PROSSIMA CUCCIOLATA",
     "fatherLabel": "Papà",
-    "father": "Isidoro di Podere Montecorno",
-    "note": "Periodo e colori sono indicazioni previste. Scrivici su WhatsApp per aggiornamenti."
-  }
+    "father": "Isidoro di Podere Montecorno"
+  },
+  "careText": "Dopo i 60 giorni di età, con le giuste attenzioni e solo dopo un colloquio conoscitivo in allevamento."
 }
