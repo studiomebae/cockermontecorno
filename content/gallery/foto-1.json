@@ -1,11 +1,11 @@
 {
-  "name": "La dolcezza, da vicino.",
-  "image": "/images/cocker-editorial.webp",
-  "captionIt": "La dolcezza, da vicino.",
-  "captionEn": "Sweetness, up close.",
-  "altIt": "Dettaglio del mantello fulvo e delle orecchie di un Cocker Spaniel Inglese",
-  "altEn": "The golden coat and silky ear of an English Cocker Spaniel",
   "illustrative": true,
+  "name": "La dolcezza, da vicino.",
   "published": true,
-  "order": 10
+  "order": 10,
+  "captionEn": "Sweetness, up close.",
+  "captionIt": "La dolcezza, da vicino.",
+  "altEn": "The golden coat and silky ear of an English Cocker Spaniel",
+  "altIt": "Dettaglio del mantello fulvo e delle orecchie di un Cocker Spaniel Inglese",
+  "image": "/images/uploads/img_9493.jpeg"
 }
