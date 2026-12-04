@@ -1,23 +1,11 @@
 {
-  "seo": {
-    "title": "Affido Cocker Spaniel Inglese in Italia | Allevamento Cocker Montecorno",
-    "description": "Affido di Cocker Spaniel Inglesi: incontri conoscitivi, famiglie consapevoli, condizioni trasparenti e accordo scritto con Allevamento Cocker Montecorno.",
-    "socialImage": ""
-  },
-  "fosterLabel": "L’AFFIDO DEI NOSTRI COCKER",
   "fosterTitle": {
     "line1": "Affido.",
     "line2": "Con attenzione, nel tempo."
   },
-  "fosterIntro": "Valutiamo ogni affido con attenzione, cercando per ciascun cane una famiglia adatta e una sistemazione stabile nel tempo.",
-  "fosterEmpty": "Scrivici per conoscere le possibilità di affido: ogni percorso viene valutato personalmente.",
   "fosterWhyTitle": "Come valutiamo\nogni famiglia.",
-  "fosterWhyText": "Accogliere un Cocker Spaniel significa condividere la vita con lui. Per questo vogliamo conoscere le persone interessate, il loro stile di vita, l’ambiente in cui vivrà il cane e le aspettative della famiglia.",
   "fosterConditionsTitle": "Le condizioni.",
-  "fosterAreaTitle": "Da tutta Italia\ne dall’estero.",
-  "fosterAreaText": "Non imponiamo una zona geografica specifica. Valutiamo famiglie da tutta Italia e, quando possibile, anche dall’estero. Ogni situazione viene considerata personalmente.",
   "fosterDogsTitle": "I percorsi di affido.",
-  "fosterCta": "Chiedi informazioni sull’affido",
   "fosterConditions": [
     {
       "heading": "Tempo, attenzioni e vita insieme",
@@ -35,5 +23,17 @@
       "heading": "Un rapporto che continua",
       "text": "La consegna non è la fine del rapporto: restiamo disponibili per consigli, aggiornamenti e supporto durante la crescita del cane."
     }
-  ]
+  ],
+  "fosterAreaText": "Non imponiamo una zona geografica specifica. Valutiamo famiglie da tutta Italia e, quando possibile, anche dall’estero. Ogni situazione viene considerata personalmente.",
+  "fosterAreaTitle": "Da tutta Italia\ne dall’estero.",
+  "fosterIntro": "Occasionalmente abbiamo dei cocker disponibili per l’affidi.\nValutiamo ogni affido con attenzione, cercando per ciascun cane una famiglia adatta e una sistemazione stabile nel tempo.",
+  "fosterEmpty": "Scrivici per conoscere le possibilità di affido: ogni percorso viene valutato personalmente.",
+  "fosterCta": "Chiedi informazioni sull’affido",
+  "seo": {
+    "title": "Affido Cocker Spaniel Inglese in Italia | Allevamento Cocker Montecorno",
+    "description": "Affido di Cocker Spaniel Inglesi: incontri conoscitivi, famiglie consapevoli, condizioni trasparenti e accordo scritto con Allevamento Cocker Montecorno.",
+    "socialImage": ""
+  },
+  "fosterLabel": "L’AFFIDO DEI NOSTRI COCKER",
+  "fosterWhyText": "Accogliere un Cocker Spaniel significa condividere la vita con lui. Per questo vogliamo conoscere le persone interessate, il loro stile di vita, l’ambiente in cui vivrà il cane e le aspettative della famiglia."
 }
