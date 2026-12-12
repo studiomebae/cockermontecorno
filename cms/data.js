@@ -32,13 +32,13 @@ if(!/^[+\d\s().-]{8,30}$/.test(settings.business.phone))fail('settings.business.
 if(settings.business.source&&!/^https:\/\//.test(settings.business.source))fail('settings.business.source','usa un indirizzo HTTPS');
 export const coats=JSON.parse(readFileSync(new URL('./coats.json',import.meta.url),'utf8'));
 export const allDogs=folderData('dog-records');
-for(const dog of allDogs)if(!dog.illustrative&&!dog.image)fail(`dogs/${dog._file}.image`,'carica una foto reale prima di disattivare la scheda dimostrativa');
+for(const dog of allDogs)if(!dog.illustrative&&!dog.image&&!(dog.gallery||[]).length)fail(`dogs/${dog._file}.image`,'carica una foto reale prima di disattivare la scheda dimostrativa');
 export const allGallery=folderData('gallery-photos');
 export const dogs=allDogs.filter(d=>d.published);
 export const photos=allGallery.filter(p=>p.published);
 export const content={};
 export const seoDetails={};
-const pairKeys=new Set(['heroTitle','puppiesTitle','galleryTitle','storyTitle','dogsTitle','championsTitle','retiredTitle','fosterTitle']);
+const pairKeys=new Set(['heroTitle','puppiesTitle','galleryTitle','storyTitle','dogsTitle','championsTitle','fosterTitle']);
 for(const lang of ['it','en']){
  const common=fileData(`content/common.${lang}.json`);
  const c={nav:common.nav,...common.contactSection,...common.enquiry,...common.privacyNotice,...common.interface,seo:{}};
@@ -51,6 +51,7 @@ for(const lang of ['it','en']){
    if(pairKeys.has(key))c[key]=[value.line1,value.line2];
    else if(key==='steps')c[key]=value.map(v=>[v.heading,v.text]);
    else if(key==='faqs'||key==='homeFaqs')c[key]=value.map(v=>[v.question,v.answer]);
+   else if(key==='historyDogs'||key==='historyGallery')c[key]=value||[];
    else if(key==='storyMilestones')c[key]=value.map(v=>[v.year,v.text]);
    else c[key]=value;
   }

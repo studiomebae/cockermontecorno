@@ -12,7 +12,7 @@ document.querySelectorAll('[data-contact]').forEach(button=>button.addEventListe
  if(button.dataset.topic!==undefined)select.selectedIndex=Number(button.dataset.topic);
  contactDialog.showModal();
 }));
-document.querySelector('[data-privacy]').addEventListener('click',()=>document.querySelector('#privacy-dialog').showModal());
+document.querySelectorAll('[data-privacy]').forEach(button=>button.addEventListener('click',()=>document.querySelector('#privacy-dialog').showModal()));
 document.querySelectorAll('dialog').forEach(dialog=>{
  dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
@@ -38,19 +38,26 @@ if(coatFilter)coatFilter.addEventListener('change',()=>{
  cards.forEach(card=>{card.hidden=coatFilter.value!=='all'&&card.dataset.coat!==coatFilter.value;});
  document.querySelector('#dog-count').textContent=String(cards.filter(card=>!card.hidden).length);
 });
-const galleryDialog=document.querySelector('#gallery-dialog');
-if(galleryDialog){
- const buttons=[...document.querySelectorAll('[data-gallery-index]')];
- const image=document.querySelector('#lightbox-image');let index=0;
- function show(next){
-  index=(next+buttons.length)%buttons.length;
-  const thumbnail=buttons[index].querySelector('img');
-  image.src=thumbnail.src;image.alt=thumbnail.alt;
-  document.querySelector('#lightbox-caption').textContent=buttons[index].closest('figure').querySelector('figcaption span').textContent;
-  document.querySelector('#lightbox-count').textContent=`${index+1} / ${buttons.length}`;
- }
- buttons.forEach((button,i)=>button.addEventListener('click',()=>{show(i);galleryDialog.showModal();}));
- galleryDialog.querySelector('.lightbox-prev').addEventListener('click',()=>show(index-1));
- galleryDialog.querySelector('.lightbox-next').addEventListener('click',()=>show(index+1));
- galleryDialog.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();show(index-1);}if(event.key==='ArrowRight'){event.preventDefault();show(index+1);}});
+// Lightbox condivisa: galleria, pagina storia e foto dei singoli cani.
+function lightbox(dialog){
+ if(!dialog)return null;
+ const image=dialog.querySelector('figure img'),[caption,count]=dialog.querySelectorAll('figcaption span');
+ let items=[],index=0;
+ function show(next){index=(next+items.length)%items.length;const item=items[index];image.src=item.src;image.alt=item.alt;caption.textContent=item.caption;count.textContent=`${index+1} / ${items.length}`;}
+ dialog.querySelector('.lightbox-prev').addEventListener('click',()=>show(index-1));
+ dialog.querySelector('.lightbox-next').addEventListener('click',()=>show(index+1));
+ dialog.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();show(index-1);}if(event.key==='ArrowRight'){event.preventDefault();show(index+1);}});
+ let startX=null;dialog.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;},{passive:true});dialog.addEventListener('touchend',e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>50)show(index+(dx<0?1:-1));startX=null;});
+ return (list,start=0)=>{items=list;dialog.classList.toggle('single',list.length<2);show(start);dialog.showModal();};
 }
+const openGallery=lightbox(document.querySelector('#gallery-dialog'));
+if(openGallery){
+ const buttons=[...document.querySelectorAll('[data-gallery-index]')];
+ const items=buttons.map(button=>{const img=button.querySelector('img');return {src:img.src,alt:img.alt,caption:button.closest('figure').querySelector('figcaption span').textContent};});
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>openGallery(items,i)));
+}
+const openDog=lightbox(document.querySelector('#dog-dialog'));
+if(openDog)document.querySelectorAll('[data-dog-photos]').forEach(button=>button.addEventListener('click',()=>{
+ const name=button.dataset.dogName,list=JSON.parse(button.dataset.dogPhotos);
+ openDog(list.map((src,i)=>({src,alt:`${name} · ${i+1}`,caption:name})),0);
+}));

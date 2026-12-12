@@ -7,7 +7,7 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: 'http://127.0.0.1:4173',
-    launchOptions: existsSync('/usr/bin/chromium') ? { executablePath:'/usr/bin/chromium', args:['--no-sandbox'] } : {},
+    launchOptions: existsSync('/usr/bin/chromium') ? { executablePath:'/usr/bin/chromium', args:['--no-sandbox'] } : existsSync('/usr/bin/google-chrome') ? { executablePath:'/usr/bin/google-chrome', args:['--no-sandbox'] } : {},
   },
   projects: [
     { name:'desktop', testMatch:'site.spec.js', use:{ viewport:{width:1440,height:1000} } },

@@ -11,7 +11,7 @@ import {pathFor} from '../src/routes.js';
  const it=content.it,en=content.en,o=origin||'';
  const l=it.currentLitter,n=it.nextLitter;
  const faq=(c)=>(c.homeFaqs||[]).map(([q,a])=>`### ${q}\n${a}`).join('\n\n');
- const pagesList=(lang,c)=>['home','puppies','dogs','champions','story','foster','gallery','retired'].map(k=>`- [${c.nav[k]}](${o}${pathFor(k,lang)}): ${c.seo[k][1]}`).join('\n');
+ const pagesList=(lang,c)=>['home','puppies','dogs','champions','story','foster','gallery'].map(k=>`- [${c.nav[k]}](${o}${pathFor(k,lang)}): ${c.seo[k][1]}`).join('\n');
  const txt=`# ${business.name}
 
 > ${it.seo.home[1]}

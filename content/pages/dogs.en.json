@@ -26,5 +26,7 @@
   "sexLabel": "Sex",
   "maleLabel": "Male",
   "femaleLabel": "Female",
-  "sexUnknown": "Not specified"
+  "sexUnknown": "Not specified",
+  "retiredBadge": "Retired",
+  "photosLabel": "photos"
 }

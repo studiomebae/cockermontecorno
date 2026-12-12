@@ -20,8 +20,7 @@ The default port is 5173. Changes to content JSON regenerate the HTML in develop
 | Gallery | `/galleria/` | `/en/gallery/` |
 | Story | `/storia/` | `/en/our-story/` |
 | Dogs | `/i-nostri-cani/` | `/en/our-dogs/` |
-| Champions | `/campioni/` | `/en/champions/` |
-| Retired dogs | `/cani-ritirati/` | `/en/retired-dogs/` |
+| Dogs of our history | `/i-cani-della-nostra-storia/` | `/en/dogs-of-our-history/` |
 | Family placements | `/affido/` | `/en/family-placements/` |
 
 ## Client handoff
@@ -31,7 +30,7 @@ The default port is 5173. Changes to content JSON regenerate the HTML in develop
 - **Owner setup:** [docs/ATTIVAZIONE-CMS.md](docs/ATTIVAZIONE-CMS.md).
 - **Cloudflare Pages + bozze con anteprima:** [docs/CLOUDFLARE-MIGRAZIONE.md](docs/CLOUDFLARE-MIGRAZIONE.md).
 
-The editor manages main photographs, bilingual page text and SEO, gallery uploads/captions/order/visibility, dog records/photos/checkboxes/order/visibility, champion/retired/placement categories and bilingual show results, contacts, menu, privacy and the enquiry form labels. Publishing writes content and media to GitHub `main`; a connected Netlify project rebuilds the site automatically. The CMS has an Italian interface and content previews. It uses a locally hosted, pinned Decap bundle and its Italian locale, with no CDN dependency.
+The editor manages main photographs, bilingual page text and SEO, gallery uploads/captions/order/visibility, dog records/photos/checkboxes/order/visibility, history/retired/placement categories, per-dog photo galleries, the history-page dog list and photo gallery and bilingual show results, contacts, menu, privacy and the enquiry form labels. Publishing writes content and media to GitHub `main`; a connected Netlify project rebuilds the site automatically. The CMS has an Italian interface and content previews. It uses a locally hosted, pinned Decap bundle and its Italian locale, with no CDN dependency.
 
 **Production login is not activated by adding the code.** The owner must configure a GitHub OAuth provider in Netlify and give the client repository write access. This integration uses the GitHub backend and Netlify’s OAuth service, not Netlify Identity/Git Gateway. No secret belongs in browser code or content files. The final authenticated save → GitHub commit → Netlify deploy must be checked in the owner’s account before client handoff.
 
@@ -44,7 +43,7 @@ npm run preview
 
 Deploy `dist/` to a static host. No application database or API server is needed. Serve directory indexes normally; no SPA fallback is required.
 
-`SITE_URL` is the final HTTPS origin without a path. A configured build generates canonical and language URLs, social metadata, structured business/page/breadcrumb data, puppy FAQ schema, `robots.txt` and a sixteen-page bilingual sitemap. Without a domain, canonical URLs and the sitemap are omitted. The admin and guide have `noindex`; admin responses have no-store/noindex headers on Netlify and are excluded from the sitemap.
+`SITE_URL` is the final HTTPS origin without a path. A configured build generates canonical and language URLs, social metadata, structured business/page/breadcrumb data, puppy FAQ schema, `robots.txt` and a fourteen-page bilingual sitemap. Without a domain, canonical URLs and the sitemap are omitted. The admin and guide have `noindex`; admin responses have no-store/noindex headers on Netlify and are excluded from the sitemap.
 
 ### Netlify
 
@@ -55,7 +54,7 @@ Connect `studiomebae/cockermontecorno`, branch `main`. `netlify.toml` specifies 
 - `content/settings.json`: business contacts, branding, SEO location, main photographs and bilingual alt text.
 - `content/pages/{page}.{it|en}.json`: each page’s copy and SEO.
 - `content/common.{it|en}.json`: shared interface, contact and privacy copy.
-- `content/dogs/*.json`: records with name, coat, optional male/female sex, birth year, photo, pedigree/test flags, demonstration status, categories, bilingual description/show results, order and visibility. A retired dog leaves the active-dogs list; champion and placement flags are independent. All categories use the same record. The optional sex selector supports male/female without assigning a value to existing dogs; unspecified records display a localized placeholder. The coat options cover solids, particolours, roans, tan markings and tricolours.
+- `content/dogs/*.json`: records with name, coat, optional male/female sex, birth year, photo, pedigree/test flags, demonstration status, categories, bilingual description/show results, order and visibility. Each dog can have a photo gallery (`gallery`), opened in a lightbox from the card. A retired dog stays in the dogs list with a “Ritirato/Retired” label; the history-page and placement flags are independent. Old `/campioni/` and `/cani-ritirati/` URLs redirect via `public/_redirects`. All categories use the same record. The optional sex selector supports male/female without assigning a value to existing dogs; unspecified records display a localized placeholder. The coat options cover solids, particolours, roans, tan markings and tricolours.
 - `content/gallery/*.json`: photos with Italian/English captions and descriptions, order and visibility.
 - `public/images/uploads/`: CMS-uploaded media.
 - `cms/collections.json`: stable CMS fields and validation schema.
