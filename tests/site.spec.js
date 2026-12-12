@@ -1,8 +1,8 @@
 import {test,expect} from '@playwright/test';
 import {pages,menuPages} from '../src/routes.js';
 import settings from '../content/settings.json' with {type:'json'};
-import {dogs as savedDogs} from '../cms/data.js';
-const activeDogs=savedDogs.filter(d=>!d.retired);
+import {dogs as savedDogs,content} from '../cms/data.js';
+const activeDogs=savedDogs;
 
 for(const target of pages){
  test(`${target.key}: both languages are indexable, readable and responsive`,async({page,request})=>{
@@ -44,9 +44,9 @@ test('navigation opens separate pages and language switching preserves the page'
  expect(errors).toEqual([]);
 });
 
-test('active dog profiles exclude retired dogs and coat filtering works',async({page})=>{
+test('dog profiles include retired dogs with their label and coat filtering works',async({page})=>{
  for(const path of ['/i-nostri-cani/','/en/our-dogs/']){
-  await page.goto(path);await expect(page.locator('.dog-card')).toHaveCount(activeDogs.length);await expect(page.locator('.demo-note')).toBeVisible();await expect(page.locator('.dog-name h2')).toHaveText(activeDogs.map(d=>d.name.trim()));
+  await page.goto(path);await expect(page.locator('.dog-card')).toHaveCount(activeDogs.length);await expect(page.locator('.demo-note')).toBeVisible();await expect(page.locator('.dog-name h2')).toHaveText(activeDogs.map(d=>d.name.trim()));await expect(page.locator('.dog-status')).toHaveCount(savedDogs.filter(d=>d.retired).length);
   for(const card of await page.locator('.dog-card').all()){
    await expect(card.locator('dl>div')).toHaveCount(3);await expect(card.locator('dl')).toContainText(/20\d\d/);await expect(card.locator('.dog-checks svg')).toHaveCount(2);
   }
@@ -57,11 +57,13 @@ test('active dog profiles exclude retired dogs and coat filtering works',async({
 });
 
 test('gallery opens photos, cycles both ways and closes with Escape',async({page})=>{
- await page.goto('/galleria/');await page.locator('[data-gallery-index="0"]').click();await expect(page.locator('#gallery-dialog')).toBeVisible();await expect(page.locator('#lightbox-count')).toHaveText('1 / 3');
- await expect(page.locator('#lightbox-image')).toHaveAttribute('src',/cocker-editorial.webp/);
- await page.getByRole('button',{name:'Foto successiva'}).click();await expect(page.locator('#lightbox-count')).toHaveText('2 / 3');await expect(page.locator('#lightbox-image')).toHaveAttribute('src',/cocker-linen-puppies.webp/);
- await page.keyboard.press('ArrowRight');await expect(page.locator('#lightbox-count')).toHaveText('3 / 3');await page.keyboard.press('ArrowRight');await expect(page.locator('#lightbox-count')).toHaveText('1 / 3');
- await page.getByRole('button',{name:'Foto precedente'}).click();await expect(page.locator('#lightbox-count')).toHaveText('3 / 3');await page.keyboard.press('Escape');await expect(page.locator('#gallery-dialog')).toBeHidden();
+ await page.goto('/galleria/');const n=await page.locator('[data-gallery-index]').count();expect(n).toBeGreaterThan(1);
+ const first=await page.locator('[data-gallery-index="0"] img').getAttribute('src'),second=await page.locator('[data-gallery-index="1"] img').getAttribute('src');
+ await page.locator('[data-gallery-index="0"]').click();await expect(page.locator('#gallery-dialog')).toBeVisible();await expect(page.locator('#lightbox-count')).toHaveText(`1 / ${n}`);
+ await expect(page.locator('#lightbox-image')).toHaveAttribute('src',new RegExp(first.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$'));
+ await page.getByRole('button',{name:'Foto successiva'}).click();await expect(page.locator('#lightbox-count')).toHaveText(`2 / ${n}`);await expect(page.locator('#lightbox-image')).toHaveAttribute('src',new RegExp(second.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$'));
+ await page.keyboard.press('ArrowLeft');await page.keyboard.press('ArrowLeft');await expect(page.locator('#lightbox-count')).toHaveText(`${n} / ${n}`);await page.keyboard.press('ArrowRight');await expect(page.locator('#lightbox-count')).toHaveText(`1 / ${n}`);
+ await page.keyboard.press('Escape');await expect(page.locator('#gallery-dialog')).toBeHidden();
  await page.locator('[data-gallery-index="1"]').click();await page.getByRole('button',{name:'Chiudi fotografia'}).click();await expect(page.locator('#gallery-dialog')).toBeHidden();
 });
 
@@ -87,9 +89,10 @@ test('all internal links resolve and the sitemap includes every translated page'
  expect(titles.size).toBe(paths.size);expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://montecorno.example/sitemap.xml');
 });
 
-test('contact details and privacy dialog remain available',async({page})=>{
+test('contact details and privacy dialog remain available, also from the enquiry form',async({page})=>{
  await page.goto('/en/our-story/');await expect(page.locator('a.whatsapp-number[href="https://wa.me/393473351061"]')).toBeVisible();await expect(page.locator('a[href="mailto:allevamentomontecorno@gmail.com"]')).toBeVisible();
- await page.getByRole('button',{name:'Privacy',exact:true}).click();await expect(page.locator('#privacy-dialog')).toBeVisible();await page.locator('#privacy-dialog').getByRole('button',{name:'Close',exact:true}).click();await expect(page.locator('#privacy-dialog')).toBeHidden();
+ await page.locator('.footer-bottom [data-privacy]').click();await expect(page.locator('#privacy-dialog')).toBeVisible();await page.locator('#privacy-dialog').getByRole('button',{name:'Close',exact:true}).click();await expect(page.locator('#privacy-dialog')).toBeHidden();
+ await page.locator('.header-contact').first().click().catch(()=>page.locator('.contact-arrow').click());await page.locator('#enquiry-form [data-privacy]').click();await expect(page.locator('#privacy-dialog')).toBeVisible();
 });
 
 test('latest and planned litters show the supplied dates, colours and parents',async({page})=>{
@@ -100,9 +103,9 @@ test('latest and planned litters show the supplied dates, colours and parents',a
  }
 });
 
-test('champions, retired dogs and placement conditions have dedicated pages',async({page})=>{
- await page.goto('/campioni/');await expect(page.locator('.dog-card')).toHaveCount(2);await expect(page.locator('.dog-awards')).toHaveCount(2);await expect(page.locator('.demo-note')).toBeVisible();
- await page.goto('/cani-ritirati/');await expect(page.locator('.dog-name h2')).toHaveText(savedDogs.filter(d=>d.retired).map(d=>d.name.trim()));await expect(page.locator('.dog-description')).toHaveCount(2);
+test('history page lists the dogs and placement conditions have a dedicated page',async({page})=>{
+await page.goto('/i-cani-della-nostra-storia/');await expect(page.locator('.history-dog')).toHaveCount(content.it.historyDogs.length);await expect(page.locator('.history-break')).toContainText('E poi');await expect(page.locator('.dog-awards')).toHaveCount(savedDogs.filter(d=>d.champion).length);
+ await page.goto('/en/dogs-of-our-history/');await expect(page.locator('.history-dog').first()).toContainText('the first love');
  await page.goto('/affido/');await expect(page.locator('.condition-list article')).toHaveCount(4);await expect(page.locator('.condition-list')).toContainText('accordo scritto');await expect(page.locator('.foster-area')).toContainText('tutta Italia');await expect(page.locator('.foster-dogs .empty-content')).toBeVisible();
  await page.locator('.foster-area [data-contact]').click();await expect(page.locator('#topic')).toHaveValue('L’affido di un cane');await page.keyboard.press('Escape');
 });

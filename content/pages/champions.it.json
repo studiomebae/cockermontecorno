@@ -1,16 +1,70 @@
 {
   "seo": {
-    "title": "Campioni Cocker Spaniel Inglese | Allevamento Cocker Montecorno",
-    "description": "Scopri i campioni di Allevamento Cocker Montecorno a Grosseto: schede dei Cocker Spaniel Inglesi, descrizioni e palmarès delle esposizioni.",
+    "title": "I cani che hanno fatto la nostra storia | Allevamento Cocker Montecorno",
+    "description": "I Cocker Spaniel Inglesi che hanno fatto la storia dell’Allevamento Cocker di Podere Montecorno a Grosseto: i fondatori e i cani nati da noi.",
     "socialImage": ""
   },
-  "championsLabel": "I NOSTRI FONDATORI ",
+  "championsLabel": "I NOSTRI FONDATORI",
   "championsTitle": {
-    "line1": "I cani che hanno fatto la nostra storia ",
+    "line1": "I cani che hanno fatto la nostra storia",
     "line2": "Uno per uno"
   },
-  "championsIntro": "I Cocker Spaniel inglese che hanno fatto la storia del nostro allevamento ",
-  "championsEmpty": "Northworth Higgledy Piggledy aka Eevi ( il primo amore)\nNorthworth Born By Bear  aka Sósó (il grande amore)\nEarly bird vom schloss hellenstein \nPuri ch.Northworth Element of iron\nDance tonight baby vom schloss hellenstein \nE poi \nIris di Montecorno (la nonna)\nNakano di Podere Montecorno (un angelo)\nPolvere di Podere Montecorno (unica)\nBaguette di Podere Montecorno \nMayonnaise di Podere Montecorno (anima mia)",
+  "championsIntro": "I Cocker Spaniel Inglesi che hanno fatto la storia del nostro allevamento.",
+  "historyDogs": [
+    {
+      "before": "",
+      "name": "Northworth Higgledy Piggledy aka Eevi",
+      "note": "il primo amore"
+    },
+    {
+      "before": "",
+      "name": "Northworth Born By Bear aka Sósó",
+      "note": "il grande amore"
+    },
+    {
+      "before": "",
+      "name": "Early bird vom schloss hellenstein",
+      "note": ""
+    },
+    {
+      "before": "",
+      "name": "Puri ch.Northworth Element of iron",
+      "note": ""
+    },
+    {
+      "before": "",
+      "name": "Dance tonight baby vom schloss hellenstein",
+      "note": ""
+    },
+    {
+      "before": "E poi",
+      "name": "Iris di Montecorno",
+      "note": "la nonna"
+    },
+    {
+      "before": "",
+      "name": "Nakano di Podere Montecorno",
+      "note": "un angelo"
+    },
+    {
+      "before": "",
+      "name": "Polvere di Podere Montecorno",
+      "note": "unica"
+    },
+    {
+      "before": "",
+      "name": "Baguette di Podere Montecorno",
+      "note": ""
+    },
+    {
+      "before": "",
+      "name": "Mayonnaise di Podere Montecorno",
+      "note": "anima mia"
+    }
+  ],
+  "historyGalleryTitle": "Fotografie",
+  "historyGallery": [],
+  "championsEmpty": "Le fotografie e le storie dei nostri cani saranno pubblicate qui.",
   "championsResultsLabel": ".",
   "championsResultsPending": "."
 }

@@ -247,10 +247,25 @@
       },
       {
         "name": "image",
-        "label": "Fotografia",
+        "label": "Fotografia principale",
         "widget": "image",
         "required": false,
-        "hint": "Carica una foto per sostituire il ritratto illustrativo. Consigliata per ogni nuovo cane."
+        "hint": "La foto che compare nella scheda. Le altre foto vanno nella galleria qui sotto."
+      },
+      {
+        "name": "gallery",
+        "label": "Galleria: altre fotografie",
+        "widget": "list",
+        "required": false,
+        "label_singular": "fotografia",
+        "collapsed": false,
+        "summary": "{{fields.image}}",
+        "hint": "Aggiungi tutte le foto che vuoi. Sul sito si aprono in sequenza toccando la foto principale. Trascinale per cambiare l’ordine.",
+        "field": {
+          "name": "image",
+          "label": "Fotografia",
+          "widget": "image"
+        }
       },
       {
         "name": "coat",
@@ -402,17 +417,19 @@
       },
       {
         "name": "champion",
-        "label": "Mostra tra i campioni",
+        "label": "Mostra tra «I cani che hanno fatto la nostra storia»",
         "widget": "boolean",
         "required": false,
-        "default": false
+        "default": false,
+        "hint": "La scheda compare anche in quella pagina, con le gare vinte."
       },
       {
         "name": "retired",
         "label": "Cane ritirato",
         "widget": "boolean",
         "required": false,
-        "default": false
+        "default": false,
+        "hint": "Il cane resta tra i nostri cani, con l’etichetta «Ritirato» nella scheda."
       },
       {
         "name": "availableForFoster",
@@ -2039,6 +2056,16 @@
             "name": "sexUnknown",
             "label": "Sesso non indicato",
             "widget": "string"
+          },
+          {
+            "name": "retiredBadge",
+            "label": "Etichetta per i cani ritirati",
+            "widget": "string"
+          },
+          {
+            "name": "photosLabel",
+            "label": "Testo del contatore foto (es. «foto»)",
+            "widget": "string"
           }
         ]
       },
@@ -2185,6 +2212,16 @@
             "name": "sexUnknown",
             "label": "Sesso non indicato",
             "widget": "string"
+          },
+          {
+            "name": "retiredBadge",
+            "label": "Etichetta per i cani ritirati",
+            "widget": "string"
+          },
+          {
+            "name": "photosLabel",
+            "label": "Testo del contatore foto (es. «foto»)",
+            "widget": "string"
           }
         ]
       }
@@ -2232,12 +2269,7 @@
               },
               {
                 "name": "champions",
-                "label": "Campioni",
-                "widget": "string"
-              },
-              {
-                "name": "retired",
-                "label": "Cani ritirati",
+                "label": "I cani che hanno fatto la nostra storia",
                 "widget": "string"
               },
               {
@@ -2491,12 +2523,7 @@
               },
               {
                 "name": "champions",
-                "label": "Campioni",
-                "widget": "string"
-              },
-              {
-                "name": "retired",
-                "label": "Cani ritirati",
+                "label": "I cani che hanno fatto la nostra storia",
                 "widget": "string"
               },
               {
@@ -2716,7 +2743,7 @@
   },
   {
     "name": "champions",
-    "label": "Pagina campioni",
+    "label": "I cani che hanno fatto la nostra storia",
     "files": [
       {
         "name": "champions-it",
@@ -2775,19 +2802,88 @@
             "widget": "text"
           },
           {
+            "name": "historyDogs",
+            "label": "Elenco dei cani",
+            "label_singular": "cane",
+            "widget": "list",
+            "required": false,
+            "summary": "{{fields.name}}",
+            "collapsed": true,
+            "hint": "Un cane per riga. Trascina per cambiare l’ordine.",
+            "fields": [
+              {
+                "name": "before",
+                "label": "Testo prima di questo nome (facoltativo)",
+                "widget": "string",
+                "required": false,
+                "hint": "Per esempio «E poi», per separare un gruppo di cani dal precedente."
+              },
+              {
+                "name": "name",
+                "label": "Nome del cane",
+                "widget": "string"
+              },
+              {
+                "name": "note",
+                "label": "Nota (facoltativa)",
+                "widget": "string",
+                "required": false,
+                "hint": "Per esempio «il primo amore». Va tra parentesi in automatico."
+              }
+            ]
+          },
+          {
+            "name": "historyGalleryTitle",
+            "label": "Titolo della galleria",
+            "widget": "string",
+            "required": false
+          },
+          {
+            "name": "historyGallery",
+            "label": "Galleria fotografica",
+            "label_singular": "fotografia",
+            "widget": "list",
+            "required": false,
+            "summary": "{{fields.caption}}",
+            "collapsed": true,
+            "fields": [
+              {
+                "name": "image",
+                "label": "Fotografia",
+                "widget": "image"
+              },
+              {
+                "name": "caption",
+                "label": "Didascalia (facoltativa)",
+                "widget": "string",
+                "required": false
+              },
+              {
+                "name": "alt",
+                "label": "Descrizione della fotografia (facoltativa)",
+                "widget": "string",
+                "required": false,
+                "hint": "Se la lasci vuota, il sito usa la didascalia."
+              }
+            ]
+          },
+          {
             "name": "championsEmpty",
-            "label": "Testo senza schede pubblicate",
-            "widget": "text"
+            "label": "Testo se la pagina è vuota",
+            "widget": "text",
+            "required": false
           },
           {
             "name": "championsResultsLabel",
-            "label": "Titolo del palmarès",
-            "widget": "string"
+            "label": "Titolo delle gare vinte (nelle schede)",
+            "widget": "string",
+            "required": false
           },
           {
             "name": "championsResultsPending",
-            "label": "Nota senza risultati verificati",
-            "widget": "text"
+            "label": "Nota se una scheda non ha gare vinte",
+            "widget": "text",
+            "required": false
           }
         ]
       },
@@ -2848,151 +2944,88 @@
             "widget": "text"
           },
           {
+            "name": "historyDogs",
+            "label": "Elenco dei cani",
+            "label_singular": "cane",
+            "widget": "list",
+            "required": false,
+            "summary": "{{fields.name}}",
+            "collapsed": true,
+            "hint": "Un cane per riga. Trascina per cambiare l’ordine.",
+            "fields": [
+              {
+                "name": "before",
+                "label": "Testo prima di questo nome (facoltativo)",
+                "widget": "string",
+                "required": false,
+                "hint": "Per esempio «E poi», per separare un gruppo di cani dal precedente."
+              },
+              {
+                "name": "name",
+                "label": "Nome del cane",
+                "widget": "string"
+              },
+              {
+                "name": "note",
+                "label": "Nota (facoltativa)",
+                "widget": "string",
+                "required": false,
+                "hint": "Per esempio «il primo amore». Va tra parentesi in automatico."
+              }
+            ]
+          },
+          {
+            "name": "historyGalleryTitle",
+            "label": "Titolo della galleria",
+            "widget": "string",
+            "required": false
+          },
+          {
+            "name": "historyGallery",
+            "label": "Galleria fotografica",
+            "label_singular": "fotografia",
+            "widget": "list",
+            "required": false,
+            "summary": "{{fields.caption}}",
+            "collapsed": true,
+            "fields": [
+              {
+                "name": "image",
+                "label": "Fotografia",
+                "widget": "image"
+              },
+              {
+                "name": "caption",
+                "label": "Didascalia (facoltativa)",
+                "widget": "string",
+                "required": false
+              },
+              {
+                "name": "alt",
+                "label": "Descrizione della fotografia (facoltativa)",
+                "widget": "string",
+                "required": false,
+                "hint": "Se la lasci vuota, il sito usa la didascalia."
+              }
+            ]
+          },
+          {
             "name": "championsEmpty",
-            "label": "Testo senza schede pubblicate",
-            "widget": "text"
+            "label": "Testo se la pagina è vuota",
+            "widget": "text",
+            "required": false
           },
           {
             "name": "championsResultsLabel",
-            "label": "Titolo del palmarès",
-            "widget": "string"
+            "label": "Titolo delle gare vinte (nelle schede)",
+            "widget": "string",
+            "required": false
           },
           {
             "name": "championsResultsPending",
-            "label": "Nota senza risultati verificati",
-            "widget": "text"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "name": "retired",
-    "label": "Pagina cani ritirati",
-    "files": [
-      {
-        "name": "retired-it",
-        "label": "Italiano",
-        "file": "content/pages/retired.it.json",
-        "fields": [
-          {
-            "name": "seo",
-            "label": "Anteprima sui motori di ricerca",
-            "widget": "object",
-            "collapsed": true,
-            "fields": [
-              {
-                "name": "title",
-                "label": "Titolo SEO",
-                "widget": "string"
-              },
-              {
-                "name": "description",
-                "label": "Descrizione SEO",
-                "widget": "text"
-              },
-              {
-                "name": "socialImage",
-                "label": "Immagine social",
-                "widget": "image",
-                "required": false
-              }
-            ]
-          },
-          {
-            "name": "retiredLabel",
-            "label": "Sopratitolo della pagina",
-            "widget": "string"
-          },
-          {
-            "name": "retiredTitle",
-            "label": "Titolo della pagina",
-            "widget": "object",
-            "fields": [
-              {
-                "name": "line1",
-                "label": "Prima riga",
-                "widget": "string"
-              },
-              {
-                "name": "line2",
-                "label": "Seconda riga in corsivo",
-                "widget": "string"
-              }
-            ]
-          },
-          {
-            "name": "retiredIntro",
-            "label": "Introduzione",
-            "widget": "text"
-          },
-          {
-            "name": "retiredEmpty",
-            "label": "Testo senza schede pubblicate",
-            "widget": "text"
-          }
-        ]
-      },
-      {
-        "name": "retired-en",
-        "label": "English",
-        "file": "content/pages/retired.en.json",
-        "fields": [
-          {
-            "name": "seo",
-            "label": "Anteprima sui motori di ricerca",
-            "widget": "object",
-            "collapsed": true,
-            "fields": [
-              {
-                "name": "title",
-                "label": "Titolo SEO",
-                "widget": "string"
-              },
-              {
-                "name": "description",
-                "label": "Descrizione SEO",
-                "widget": "text"
-              },
-              {
-                "name": "socialImage",
-                "label": "Immagine social",
-                "widget": "image",
-                "required": false
-              }
-            ]
-          },
-          {
-            "name": "retiredLabel",
-            "label": "Sopratitolo della pagina",
-            "widget": "string"
-          },
-          {
-            "name": "retiredTitle",
-            "label": "Titolo della pagina",
-            "widget": "object",
-            "fields": [
-              {
-                "name": "line1",
-                "label": "Prima riga",
-                "widget": "string"
-              },
-              {
-                "name": "line2",
-                "label": "Seconda riga in corsivo",
-                "widget": "string"
-              }
-            ]
-          },
-          {
-            "name": "retiredIntro",
-            "label": "Introduzione",
-            "widget": "text"
-          },
-          {
-            "name": "retiredEmpty",
-            "label": "Testo senza schede pubblicate",
-            "widget": "text"
+            "label": "Nota se una scheda non ha gare vinte",
+            "widget": "text",
+            "required": false
           }
         ]
       }

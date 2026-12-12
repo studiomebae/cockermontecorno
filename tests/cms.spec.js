@@ -74,8 +74,9 @@ test('client can update the two litter periods and parents in the puppy editor',
 
 test('client guide is available and the configuration covers pages, photos, dogs and contacts',async({page,request})=>{
  const config=await (await request.get('/admin/config.json')).json();expect(config.backend.name).toBe('github');expect(config.backend.repo).toBe('studiomebae/cockermontecorno');expect(config.backend.branch).toBe('main');expect(config.locale).toBe('it');expect(config.publish_mode).toBe('editorial_workflow');expect(config.show_preview_links).toBe(true);expect(config.collections.find(c=>c.name==='dog-records').preview_path).toBe('i-nostri-cani/');expect(config.media_folder).toBe('public/images/uploads');expect(JSON.stringify(config)).not.toMatch(/client_secret|access_token/);
- expect(config.collections.map(c=>c.name)).toEqual(expect.arrayContaining(['settings','dog-records','gallery-photos','home','puppies','gallery','story','dogs','champions','retired','foster','common']));
- for(const key of ['home','puppies','gallery','story','dogs','champions','retired','foster','common'])expect(config.collections.find(c=>c.name===key).files).toHaveLength(2);
+ expect(config.collections.map(c=>c.name)).toEqual(expect.arrayContaining(['settings','dog-records','gallery-photos','home','puppies','gallery','story','dogs','champions','foster','common']));expect(config.collections.map(c=>c.name)).not.toContain('retired');
+ expect(config.collections.find(c=>c.name==='dog-records').fields.find(f=>f.name==='gallery').widget).toBe('list');
+ for(const key of ['home','puppies','gallery','story','dogs','champions','foster','common'])expect(config.collections.find(c=>c.name===key).files).toHaveLength(2);
  await page.goto('/admin/guida.html');await expect(page.locator('h1')).toContainText('nelle tue mani.');await expect(page.getByRole('heading',{name:'Aggiungere un cane'})).toBeVisible();
  for(const width of [390,1440]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
 });
